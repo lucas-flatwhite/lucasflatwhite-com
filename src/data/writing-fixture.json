@@ -1,0 +1,17 @@
+[
+  {
+    "title": "에이전트가 쓴 코드, 사람은 어디까지 읽어야 할까",
+    "url": "https://lucasflatwhite.com/writing/how-much-agent-code-to-read/",
+    "date": "2026-12-03"
+  },
+  {
+    "title": "Claude Code 훅으로 커밋 전에 테스트 돌리기",
+    "url": "https://lucasflatwhite.com/writing/claude-code-hooks-tests-before-commit/",
+    "date": "2026-11-21"
+  },
+  {
+    "title": "MCP 서버를 직접 만들며 정리한 체크리스트",
+    "url": "https://lucasflatwhite.com/writing/mcp-server-checklist/",
+    "date": "2026-11-08"
+  }
+]
