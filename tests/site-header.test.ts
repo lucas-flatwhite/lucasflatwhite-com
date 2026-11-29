@@ -17,8 +17,12 @@ describe('the top bar', () => {
     expect(writing).toBeLessThan(header.indexOf('data-card-open'));
   });
 
-  it('drops the handle text on phones and keeps the avatar as the home link', () => {
+  it('hides the handle from sight on phones but keeps it as the home link name for screen readers', () => {
     expect(header).toContain('<span class="topbar-handle">{siteProfile.handle}</span>');
-    expect(header).toMatch(/@media \(max-width: 480px\) \{\s*\.topbar-handle \{\s*display: none;\s*\}\s*\}/);
+    const phone = header.slice(header.indexOf('@media (max-width: 480px)'));
+    const rule = phone.slice(phone.indexOf('.topbar-handle'), phone.indexOf('}', phone.indexOf('.topbar-handle')) + 1);
+    expect(rule).not.toContain('display: none');
+    expect(rule).toContain('clip: rect(0, 0, 0, 0)');
+    expect(rule).toContain('position: absolute');
   });
 });

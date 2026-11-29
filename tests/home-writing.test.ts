@@ -30,6 +30,10 @@ describe('the newest posts on the board', () => {
     expect(board).toMatch(/<a class="board-writing-all" href=\{withBase\('writing\/'\)\}>All writing →<\/a>/);
   });
 
+  it('sets the dates in the dim ink token, which holds AA contrast on paper', () => {
+    expect(block('.board-writing-list time {')).toContain('color: var(--ink-dim);');
+  });
+
   it('only draws the crema highlighter on hover and focus, instantly with reduced motion', () => {
     expect(block('.board-writing .hl {')).toContain('transition: background-size var(--dur-long) var(--ease-out);');
     expect(css).toMatch(/\.board-writing a:hover \.hl,\s*\.board-writing a:focus-visible \.hl \{\s*background-size: 100% 0\.5em;/);

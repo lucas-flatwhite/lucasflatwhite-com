@@ -96,10 +96,16 @@ const { href } = Astro.props;
     text-decoration: none;
   }
 
-  /* On phones the avatar alone links home, so Writing and Card fit beside it. */
+  /* On phones the avatar alone shows, so Writing and Card fit beside it; the handle stays
+     in the link for screen readers, since the avatar's alt is empty. */
   @media (max-width: 480px) {
     .topbar-handle {
-      display: none;
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
     }
   }
 
