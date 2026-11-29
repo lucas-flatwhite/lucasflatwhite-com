@@ -87,11 +87,11 @@ const year = new Date().getFullYear();
                     aria-label={`Copy email address ${link.copy}`}
                     title="Copy email address"
                   >
-                    <CopyMark icon={link.icon} motion={link.motion} />
+                    <CopyMark icon={link.icon} />
                   </a>
                 ) : (
                   <a class="glyph-host" href={link.href} target="_blank" rel="noreferrer me" title={link.label}>
-                    <Glyph icon={link.icon} motion={link.motion} />
+                    <Glyph icon={link.icon} />
                   </a>
                 )}
               </li>

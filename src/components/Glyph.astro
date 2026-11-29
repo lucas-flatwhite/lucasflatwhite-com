@@ -1,10 +1,9 @@
 ---
-import type { GlyphMotion } from '../data/links';
 import { icons, type IconName } from '../lib/icons';
 
 type Props = {
   icon: IconName;
-  motion?: GlyphMotion;
+  motion?: 'commit' | 'lift';
   class?: string;
 };
 
@@ -83,12 +82,6 @@ const { regular, bold } = icons[icon];
     opacity: 0;
   }
 
-  /* cross: the bold mark is revealed along its own diagonal stroke. */
-  .glyph[data-motion='cross'] .glyph-bold {
-    clip-path: polygon(0 0, 0 0, 0 0);
-    opacity: 1;
-  }
-
   @media (prefers-reduced-motion: no-preference) {
     .glyph-host:is(:hover, :focus-visible) .glyph[data-motion='commit']::before {
       transform: scaleX(1);
@@ -99,32 +92,9 @@ const { regular, bold } = icons[icon];
       animation: glyph-commit var(--dur-long) var(--ease-out) 120ms forwards;
     }
 
-    .glyph[data-motion='cross'] .glyph-bold {
-      transition: clip-path var(--dur-long) var(--ease-out);
-    }
-
-    .glyph-host:is(:hover, :focus-visible) .glyph[data-motion='cross'] .glyph-bold {
-      clip-path: polygon(0 0, 200% 0, 0 200%);
-    }
-
-    .glyph-host:is(:hover, :focus-visible) .glyph[data-motion='cross'] .glyph-regular {
-      opacity: 0.35;
-    }
-
     .glyph-host:is(:hover, :focus-visible) .glyph[data-motion='lift'] {
       transform: translate(0.08em, -0.08em);
       transition: transform var(--dur-short) var(--ease-out);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .glyph[data-motion='cross'] .glyph-bold {
-      clip-path: none;
-      opacity: 0;
-    }
-
-    .glyph-host:is(:hover, :focus-visible) .glyph[data-motion='cross'] .glyph-bold {
-      opacity: 1;
     }
   }
 
