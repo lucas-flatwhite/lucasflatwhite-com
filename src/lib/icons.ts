@@ -1,5 +1,7 @@
 // Phosphor is the only icon family on the site. Each glyph ships in two weights so
 // hover can move from regular to bold in step with the variable type beside it.
+import articleBold from '@phosphor-icons/core/bold/article-bold.svg?raw';
+import articleRegular from '@phosphor-icons/core/regular/article.svg?raw';
 import arrowDownBold from '@phosphor-icons/core/bold/arrow-down-bold.svg?raw';
 import arrowDownRegular from '@phosphor-icons/core/regular/arrow-down.svg?raw';
 import arrowUpRightBold from '@phosphor-icons/core/bold/arrow-up-right-bold.svg?raw';
@@ -35,6 +37,7 @@ import xLogoBold from '@phosphor-icons/core/bold/x-logo-bold.svg?raw';
 import xLogoRegular from '@phosphor-icons/core/regular/x-logo.svg?raw';
 
 export const icons = {
+  article: { regular: articleRegular, bold: articleBold },
   'arrow-down': { regular: arrowDownRegular, bold: arrowDownBold },
   'arrow-up-right': { regular: arrowUpRightRegular, bold: arrowUpRightBold },
   'book-open': { regular: bookOpenRegular, bold: bookOpenBold },
