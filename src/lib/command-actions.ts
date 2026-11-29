@@ -99,6 +99,15 @@ export function buildPaletteCommands(
       external: false,
       copy: null,
     },
+    {
+      id: 'writing',
+      label: 'Writing',
+      hint: 'Long reads on AI, engineering and product',
+      icon: 'article',
+      href: `${home}writing/`,
+      external: false,
+      copy: null,
+    },
     ...projectCommands,
     {
       id: 'arcade',

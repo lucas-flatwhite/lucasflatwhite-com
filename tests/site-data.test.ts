@@ -56,7 +56,6 @@ describe('site links', () => {
     for (const link of siteLinks) {
       expect(link.href.startsWith(link.copy === null ? 'https://' : 'mailto:')).toBe(true);
       expect(Object.keys(icons)).toContain(link.icon);
-      expect(['commit', 'cross', 'lift']).toContain(link.motion);
       expect(link.blurb.length).toBeGreaterThan(8);
       expect(wordCount(link.blurb)).toBeLessThanOrEqual(20);
     }

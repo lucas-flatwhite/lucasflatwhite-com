@@ -13,9 +13,13 @@ const { href } = Astro.props;
 <header class="topbar">
   <a class="topbar-mark" href={href}>
     <img class="topbar-avatar" src={withBase('avatar.png')} alt="" width="32" height="32" />
-    {siteProfile.handle}
+    <span class="topbar-handle">{siteProfile.handle}</span>
   </a>
   <div class="topbar-actions">
+    <!-- Long-form posts, served at /writing/ by the private lucasflatwhite-writing app. -->
+    <a class="card-trigger glyph-host" href={withBase('writing/')}>
+      <Glyph icon="article" />Writing
+    </a>
     <!-- My card, with its QR (CardDialog.astro). Phones hide the menu button, so this is their way in. -->
     <button class="card-trigger glyph-host" type="button" data-card-open aria-haspopup="dialog" aria-controls="card">
       <Glyph icon="identification-card" />Card
@@ -86,6 +90,23 @@ const { href } = Astro.props;
 
   .card-trigger:active {
     transform: translateY(1px);
+  }
+
+  a.card-trigger {
+    text-decoration: none;
+  }
+
+  /* On phones the avatar alone shows, so Writing and Card fit beside it; the handle stays
+     in the link for screen readers, since the avatar's alt is empty. */
+  @media (max-width: 480px) {
+    .topbar-handle {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
   }
 
   .topbar-avatar {

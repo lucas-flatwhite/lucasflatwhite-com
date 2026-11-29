@@ -36,10 +36,17 @@ import {
   slotPositionStyle,
 } from '../lib/projects';
 import { withBase } from '../lib/paths';
+import { latestWritingPosts, loadWritingPosts } from '../lib/writing-posts';
+import writingFixture from '../data/writing-fixture.json';
 import '../styles/landing.css';
 
 const placed = placeProjects(await getCollection('projects'));
 const photos = deckOrder(await getCollection('photos'));
+// The three newest posts from the writing app; see src/lib/writing-posts.ts.
+const writing = latestWritingPosts(
+  await loadWritingPosts({ strict: import.meta.env.PROD, fixture: writingFixture }),
+  3,
+);
 const slots = arrangeBoard(placed.board);
 const count = slots.length;
 const photoRows = photos.length > 0 ? PHOTO_ROWS : 0;
@@ -87,16 +94,32 @@ const year = new Date().getFullYear();
                     aria-label={`Copy email address ${link.copy}`}
                     title="Copy email address"
                   >
-                    <CopyMark icon={link.icon} motion={link.motion} />
+                    <CopyMark icon={link.icon} />
                   </a>
                 ) : (
                   <a class="glyph-host" href={link.href} target="_blank" rel="noreferrer me" title={link.label}>
-                    <Glyph icon={link.icon} motion={link.motion} />
+                    <Glyph icon={link.icon} />
                   </a>
                 )}
               </li>
             ))}
           </ul>
+          {writing.length > 0 && (
+            <section class="board-writing" aria-labelledby="board-writing-title">
+              <div class="board-writing-head">
+                <h2 id="board-writing-title">Writing</h2>
+                <a class="board-writing-all" href={withBase('writing/')}>All writing →</a>
+              </div>
+              <ol class="board-writing-list">
+                {writing.map((post) => (
+                  <li>
+                    <a href={post.url}><span class="hl">{post.title}</span></a>
+                    <time datetime={post.date}>{post.date.replaceAll('-', '.')}</time>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          )}
         </div>
         {photoRows > 0 && <BoardPhotos photos={photos} rows={photoRows} />}
         <ol class="board-cards" id="work">

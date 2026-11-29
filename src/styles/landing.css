@@ -1515,3 +1515,77 @@
     opacity: 0;
   }
 }
+
+/* The three newest posts under the profile links. The only motion is the crema highlighter. */
+.board-writing {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.board-writing-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.board-writing-head h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.board-writing-all {
+  color: var(--ink-dim);
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.board-writing-list {
+  display: grid;
+  gap: 14px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.board-writing-list li {
+  display: grid;
+  gap: 2px;
+}
+
+.board-writing-list a {
+  color: var(--ink);
+  font-family: var(--font-ko);
+  font-size: 1.05rem;
+  font-weight: 500;
+  line-height: 1.45;
+  text-decoration: none;
+  word-break: keep-all;
+}
+
+.board-writing-list time {
+  color: var(--ink-dim);
+  font-size: 0.8rem;
+}
+
+.board-writing .hl {
+  margin: 0 -2px;
+  padding: 0 2px;
+  background: linear-gradient(var(--crema), var(--crema)) left bottom 0.1em / 0% 0.5em no-repeat;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: background-size var(--dur-long) var(--ease-out);
+}
+
+.board-writing a:hover .hl,
+.board-writing a:focus-visible .hl {
+  background-size: 100% 0.5em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .board-writing .hl {
+    transition: none;
+  }
+}

@@ -70,7 +70,7 @@ export function arrangeBoard<T extends { data: { slot?: number } }>(projects: T[
 }
 
 /** Estimated profile height for assigning slots to columns. CSS measures its actual height. */
-export const NAME_ROWS = 5;
+export const NAME_ROWS = 9;
 
 /** The photos span the second and third columns beside the name. */
 export const PHOTO_ROWS = 5;

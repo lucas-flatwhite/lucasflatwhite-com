@@ -125,4 +125,18 @@ describe('route source contract', () => {
     expect(layout).toContain('<meta name="robots" content="noindex" />');
     expect(layout).toMatch(/new URL\(canonicalPath, Astro\.site\)/);
   });
+  it('serves the writing app at /writing/ from its public production domain', () => {
+    expect(vercel.redirects).toContainEqual({ source: '/writing', destination: '/writing/', permanent: true });
+    expect(destinationFor('/writing/')).toBe('https://lucasflatwhite-writing.vercel.app/writing/index.html');
+    expect(destinationFor('/writing/some-post/')).toBe('https://lucasflatwhite-writing.vercel.app/writing/some-post/index.html');
+    expect(destinationFor('/writing/og/some-post.png')).toBe('https://lucasflatwhite-writing.vercel.app/writing/og/some-post.png');
+    expect(destinationFor('/writing/posts.json')).toBe('https://lucasflatwhite-writing.vercel.app/writing/posts.json');
+  });
+
+  it('points crawlers at the writing sitemap', () => {
+    const robots = read('public/robots.txt');
+    expect(robots).toMatch(/^User-agent: \*$/m);
+    expect(robots).toMatch(/^Allow: \/$/m);
+    expect(robots).toMatch(/^Sitemap: https:\/\/lucasflatwhite\.com\/writing\/sitemap-index\.xml$/m);
+  });
 });

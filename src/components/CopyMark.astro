@@ -1,19 +1,17 @@
 ---
 import Glyph from './Glyph.astro';
-import type { GlyphMotion } from '../data/links';
 import type { IconName } from '../lib/icons';
 
 type Props = {
   icon: IconName;
-  motion?: GlyphMotion;
   class?: string;
 };
 
-const { icon, motion, class: className } = Astro.props;
+const { icon, class: className } = Astro.props;
 ---
 
 <span class:list={['copy-mark', className]} aria-hidden="true">
-  <Glyph icon={icon} motion={motion} class="copy-mark-icon" />
+  <Glyph icon={icon} class="copy-mark-icon" />
   <Glyph icon="check" class="copy-mark-check" />
 </span>
 

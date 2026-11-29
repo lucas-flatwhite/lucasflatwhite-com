@@ -12,6 +12,7 @@
     { "source": "/ai-timeline-log/en/:path*", "destination": "/ai-timeline-log/:path*", "permanent": true },
     { "source": "/ai-timeline-log", "destination": "/ai-timeline-log/", "permanent": true },
     { "source": "/ai-timeline-log/ko", "destination": "/ai-timeline-log/ko/", "permanent": true },
+    { "source": "/writing", "destination": "/writing/", "permanent": true },
     { "source": "/HI", "destination": "/hi/", "permanent": true },
     { "source": "/hi", "destination": "/hi/", "permanent": true }
   ],
@@ -25,6 +26,9 @@
     { "source": "/arcade/:path*/", "destination": "https://flatwhite-arcade.vercel.app/arcade/:path*/index.html" },
     { "source": "/arcade/:path*", "destination": "https://flatwhite-arcade.vercel.app/arcade/:path*" },
     { "source": "/terrarium/", "destination": "https://terrarium-umber-alpha.vercel.app/index.html" },
-    { "source": "/terrarium/:path*", "destination": "https://terrarium-umber-alpha.vercel.app/:path*" }
+    { "source": "/terrarium/:path*", "destination": "https://terrarium-umber-alpha.vercel.app/:path*" },
+    { "source": "/writing/", "destination": "https://lucasflatwhite-writing.vercel.app/writing/index.html" },
+    { "source": "/writing/:path*/", "destination": "https://lucasflatwhite-writing.vercel.app/writing/:path*/index.html" },
+    { "source": "/writing/:path*", "destination": "https://lucasflatwhite-writing.vercel.app/writing/:path*" }
   ]
 }

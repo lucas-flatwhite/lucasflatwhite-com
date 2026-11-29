@@ -33,7 +33,7 @@ describe('profile picture', () => {
   });
 
   it('sits in the top bar beside the handle, round like the X avatar', () => {
-    const mark = header.match(/<a class="topbar-mark" href=\{href\}>\s*<img class="topbar-avatar" src=\{withBase\('([^']+)'\)\} alt="" width="32" height="32" \/>\s*\{siteProfile\.handle\}\s*<\/a>/);
+    const mark = header.match(/<a class="topbar-mark" href=\{href\}>\s*<img class="topbar-avatar" src=\{withBase\('([^']+)'\)\} alt="" width="32" height="32" \/>\s*<span class="topbar-handle">\{siteProfile\.handle\}<\/span>\s*<\/a>/);
 
     expect(mark).not.toBeNull();
     expect(header).toMatch(/\.topbar-avatar \{[^}]*border-radius: 50%;/);

@@ -5,11 +5,26 @@ import { buildPaletteCommands, filterPaletteCommands, svgPaths, toPublicCommands
 const commands = buildPaletteCommands('/', '/arcade/', ['top', 'work']);
 
 describe('command palette commands', () => {
-  it('lists sections, the book, my card, the arcade and every link', () => {
+
+  it('opens the writing section at /writing/ under the deploy base', () => {
+    expect(commands.find((command) => command.id === 'writing')).toEqual({
+      id: 'writing',
+      label: 'Writing',
+      hint: 'Long reads on AI, engineering and product',
+      icon: 'article',
+      href: '/writing/',
+      external: false,
+      copy: null,
+    });
+    const base = buildPaletteCommands('/lucasflatwhite-com/', '/lucasflatwhite-com/arcade/', ['top', 'work']);
+    expect(base.find((command) => command.id === 'writing')?.href).toBe('/lucasflatwhite-com/writing/');
+  });
+  it('lists sections, the book, my card, writing, the arcade and every link', () => {
     expect(commands.map((command) => command.id)).toEqual([
       'work',
       'book',
       'card',
+      'writing',
       'arcade',
       ...siteLinks.map((link) => link.id),
     ]);
@@ -112,6 +127,7 @@ describe('project commands', () => {
       'work',
       'book',
       'card',
+      'writing',
       'project-new',
       'project-mid',
       'project-old',

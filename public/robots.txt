@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lucasflatwhite.com/writing/sitemap-index.xml

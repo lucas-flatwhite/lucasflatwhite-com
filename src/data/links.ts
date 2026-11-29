@@ -1,11 +1,5 @@
 import type { IconName } from '../lib/icons';
 
-/**
- * The verb a glyph performs on hover or focus. Add a new motion here and a matching
- * `[data-motion='...']` rule in Glyph.astro when a new kind of link needs one.
- */
-export type GlyphMotion = 'commit' | 'cross' | 'lift';
-
 export type SiteLink = {
   id: string;
   label: string;
@@ -13,7 +7,6 @@ export type SiteLink = {
   href: string;
   blurb: string;
   icon: IconName;
-  motion: GlyphMotion;
   /** Featured links sit in the first viewport; every link also appears in the command menu. */
   featured: boolean;
   /** What a click copies instead of following `href`, or null for a link that opens a page. */
@@ -28,7 +21,6 @@ export const siteLinks = [
     href: 'https://github.com/lucas-flatwhite',
     blurb: 'Source for everything I build, this site included.',
     icon: 'github-logo',
-    motion: 'commit',
     featured: true,
     copy: null,
   },
@@ -40,7 +32,6 @@ export const siteLinks = [
     href: 'https://x.com/lucas_flatwhite',
     blurb: 'Short notes while I build.',
     icon: 'x-logo',
-    motion: 'cross',
     featured: true,
     copy: null,
   },
@@ -53,7 +44,6 @@ export const siteLinks = [
     // The label names the service. The address itself is what a click copies.
     blurb: 'Click to copy lucas.flatwhite@gmail.com.',
     icon: 'envelope',
-    motion: 'lift',
     featured: true,
     copy: 'lucas.flatwhite@gmail.com',
   },
